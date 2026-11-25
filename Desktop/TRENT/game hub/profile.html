@@ -1,0 +1,184 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Profile | GameHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">GAMEHUB</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="delta-force.html">Games</a>
+        </div>
+    </nav>
+
+    <div class="back-link">
+        <a href="index.html">← Back to Home</a>
+    </div>
+
+    <section class="profile-section">
+
+        <div class="profile-header">
+
+            <div class="profile-avatar" id="playerAvatar">
+    T
+</div>
+
+<input
+    type="file"
+    id="avatarUpload"
+    accept="image/*"
+    hidden
+>
+
+<button
+    class="edit-profile"
+    onclick="document.getElementById('avatarUpload').click()"
+>
+    Change Picture
+</button>
+            <div class="profile-info">
+                <span class="eyebrow">GAMEHUB PLAYER</span>
+<h1 id="playerName">Tyler65</h1>
+<p id="playerBio">Building my gaming journey.</p>                <span class="online-status">● ONLINE</span>
+            </div>
+
+            <button class="edit-profile" onclick="editProfile()">Edit Profile</button>
+
+        </div>
+
+        <div class="profile-stats">
+
+            <div class="profile-stat">
+                <h2>00</h2>
+                <p>Friends</p>
+            </div>
+
+            <div class="profile-stat">
+                <h2>00</h2>
+                <p>Games</p>
+            </div>
+
+            <div class="profile-stat">
+                <h2>00</h2>
+                <p>Achievements</p>
+            </div>
+
+        </div>
+
+        <div class="profile-content">
+
+            <div class="profile-panel">
+                <h2>ABOUT ME</h2>
+                <p>
+                    Welcome to my GameHub profile.
+                    This is where my gaming journey begins.
+                </p>
+            </div>
+
+            <div class="profile-panel">
+                <h2>MY GAMES</h2>
+
+                <div class="profile-game">
+                    <h3>Delta Force</h3>
+                    <p>In-game username: Tyler65</p>
+                </div>
+
+                <div class="profile-game">
+                    <h3>Call of Duty</h3>
+                    <p>In-game username: Not connected</p>
+                </div>
+
+            </div>
+
+            <div class="profile-panel">
+                <h2>FRIENDS</h2>
+                <p>Your gaming friends will appear here.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>GAMEHUB — ONE IDENTITY. A WORLD OF GAMERS.</p>
+    </footer>
+
+<script>
+
+window.onload = function () {
+    const savedName = localStorage.getItem("gamehubName");
+    const savedBio = localStorage.getItem("gamehubBio");
+
+    if (savedName) {
+        document.getElementById("playerName").textContent = savedName;
+   const savedAvatar = localStorage.getItem("gamehubAvatar");
+
+if (savedAvatar) {
+    document.getElementById("playerAvatar").innerHTML =
+        `<img src="${savedAvatar}" alt="Profile picture">`;
+} }
+
+    if (savedBio) {
+        document.getElementById("playerBio").textContent = savedBio;
+    }
+};
+
+function editProfile() {
+// PROFILE PICTURE UPLOAD
+
+document.getElementById("avatarUpload").addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please choose an image file.");
+        return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+        alert("Please choose an image smaller than 2MB.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function () {
+        const imageData = reader.result;
+
+        document.getElementById("playerAvatar").innerHTML =
+            `<img src="${imageData}" alt="Profile picture">`;
+
+        localStorage.setItem("gamehubAvatar", imageData);
+    };
+
+    reader.readAsDataURL(file);
+});
+    let newName = prompt("Enter your GameHub username:");
+
+    if (newName && newName.trim() !== "") {
+        newName = newName.trim();
+        document.getElementById("playerName").textContent = newName;
+        localStorage.setItem("gamehubName", newName);
+    }
+
+    let newBio = prompt("Write your new profile bio:");
+
+    if (newBio && newBio.trim() !== "") {
+        newBio = newBio.trim();
+        document.getElementById("playerBio").textContent = newBio;
+        localStorage.setItem("gamehubBio", newBio);
+    }
+}</script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub | Create Account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">GAMEHUB</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Sign In</a>
+        </div>
+    </nav>
+
+    <section class="auth-section">
+        <div class="auth-card">
+
+            <p class="section-label">JOIN THE COMMUNITY</p>
+            <h1>Create Account</h1>
+            <p class="auth-description">
+                Create your GameHub identity and start your gaming journey.
+            </p>
+
+            <form id="registerForm">
+
+                <label for="newUsername">Username</label>
+                <input type="text" id="newUsername"
+                       placeholder="Choose a username" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                       placeholder="Enter your email" required>
+
+                <label for="newPassword">Password</label>
+                <input type="password" id="newPassword"
+                       placeholder="Create a password" required>
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                       placeholder="Repeat your password" required>
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="login.html">Sign In</a>
+            </p>
+
+        </div>
+    </section>
+
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const password = document.getElementById("newPassword").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            alert("Registration interface ready! Account creation will be connected later.");
+        });
+    </script>
+
+</body>
+</html>
